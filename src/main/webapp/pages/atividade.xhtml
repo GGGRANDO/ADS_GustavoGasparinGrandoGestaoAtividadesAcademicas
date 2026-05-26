@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="pt-BR">
+
+<ui:composition template="/WEB-INF/template.xhtml">
+
+    <ui:define name="title">GestAcad - Atividades</ui:define>
+
+    <ui:define name="content">
+        <div class="grid">
+            <div class="col-12">
+            <h:form id="formAtividades">
+                <div class="card">
+                    <div class="flex justify-content-between align-items-center mb-4">
+                        <h2 class="m-0" style="color:#2d3a4b;">
+                            <i class="pi pi-file-edit mr-2"/>Gerenciar Atividades
+                        </h2>
+                        <p:commandButton value="Nova Atividade" icon="pi pi-plus"
+                                         styleClass="p-button-raised p-button-success"
+                                         action="#{atividadeBean.novo}"
+                                         oncomplete="PF('dlgAtividade').show()"
+                                         update=":formAtividade"/>
+                    </div>
+
+                    <p:messages autoUpdate="true" closable="true"/>
+
+                    <p:dataTable value="#{atividadeBean.atividades}" var="at"
+                                 paginator="true" rows="10"
+                                 paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,25"
+                                 emptyMessage="Nenhuma atividade cadastrada."
+                                 styleClass="p-datatable-sm"
+                                 filterDisplay="row">
+
+                        <p:column headerText="Título" sortBy="#{at.titulo}" filterBy="#{at.titulo}" filterMatchMode="contains">
+                            <h:outputText value="#{at.titulo}"/>
+                        </p:column>
+
+                        <p:column headerText="Tipo" sortBy="#{at.tipo}" filterBy="#{at.tipo}" filterMatchMode="contains" style="width:120px;">
+                            <p:tag value="#{at.tipo}"
+                                   severity="#{at.tipo == 'PROVA' ? 'danger' : at.tipo == 'TRABALHO' ? 'warning' : at.tipo == 'PROJETO' ? 'info' : 'success'}"/>
+                        </p:column>
+
+                        <p:column headerText="Disciplina" sortBy="#{at.disciplinaNome}">
+                            <h:outputText value="#{at.disciplinaNome}"/>
+                        </p:column>
+
+                        <p:column headerText="Entrega" sortBy="#{at.dataEntrega}" style="width:110px;text-align:center;">
+                            <h:outputText value="#{at.dataEntrega}">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Valor Máx." sortBy="#{at.valorMaximo}" style="width:110px;text-align:center;">
+                            <h:outputText value="#{at.valorMaximo}">
+                                <f:convertNumber maxFractionDigits="2" minFractionDigits="2"/>
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Ações" style="width:130px;text-align:center;">
+                            <p:commandButton icon="pi pi-pencil" title="Editar"
+                                             styleClass="p-button-rounded p-button-warning mr-1"
+                                             action="#{atividadeBean.preparar(at)}"
+                                             oncomplete="PF('dlgAtividade').show()"
+                                             update=":formAtividade"/>
+                            <p:commandButton icon="pi pi-trash" title="Excluir"
+                                             styleClass="p-button-rounded p-button-danger"
+                                             action="#{atividadeBean.excluir(at)}"
+                                             update=":formAtividades"
+                                             process="@this">
+                                <p:confirm header="Confirmar exclusão"
+                                           message="Deseja realmente excluir a atividade #{at.titulo}?"
+                                           icon="pi pi-exclamation-triangle"/>
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                        <p:commandButton value="Sim" type="button" styleClass="p-button-danger ui-confirmdialog-yes" icon="pi pi-check"/>
+                        <p:commandButton value="Não" type="button" styleClass="p-button-secondary ui-confirmdialog-no" icon="pi pi-times"/>
+                    </p:confirmDialog>
+                </div>
+            </h:form>
+            </div>
+        </div>
+
+        <!-- Dialog Cadastro/Edição -->
+        <p:dialog header="#{atividadeBean.atividade.id == null ? 'Nova Atividade' : 'Editar Atividade'}"
+                  widgetVar="dlgAtividade" modal="true" resizable="false"
+                  style="width:560px">
+            <h:form id="formAtividade">
+                <div class="grid p-fluid">
+                    <div class="col-12 field">
+                        <label for="atitulo" class="font-semibold">Título *</label>
+                        <p:inputText id="atitulo" value="#{atividadeBean.atividade.titulo}" required="true"
+                                     requiredMessage="Título é obrigatório" maxlength="200"/>
+                    </div>
+                    <div class="col-12 md:col-6 field">
+                        <label for="atipo" class="font-semibold">Tipo *</label>
+                        <p:selectOneMenu id="atipo" value="#{atividadeBean.atividade.tipo}" required="true"
+                                         requiredMessage="Tipo é obrigatório">
+                            <f:selectItem itemLabel="-- Selecione --" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{atividadeBean.tipos}" var="t" itemLabel="#{t}" itemValue="#{t}"/>
+                        </p:selectOneMenu>
+                    </div>
+                    <div class="col-12 md:col-6 field">
+                        <label for="adisciplina" class="font-semibold">Disciplina</label>
+                        <p:selectOneMenu id="adisciplina" value="#{atividadeBean.atividade.disciplina}"
+                                         converter="#{disciplinaConverter}">
+                            <f:selectItem itemLabel="-- Nenhuma --" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{atividadeBean.disciplinas}" var="disc"
+                                           itemLabel="#{disc.nome} (#{disc.codigo})" itemValue="#{disc}"/>
+                        </p:selectOneMenu>
+                    </div>
+                    <div class="col-12 md:col-6 field">
+                        <label for="aentrega" class="font-semibold">Data de Entrega</label>
+                        <p:datePicker id="aentrega" value="#{atividadeBean.atividade.dataEntrega}"
+                                      pattern="dd/MM/yyyy" showIcon="true"/>
+                    </div>
+                    <div class="col-12 md:col-6 field">
+                        <label for="avalor" class="font-semibold">Valor Máximo</label>
+                        <p:inputNumber id="avalor" value="#{atividadeBean.atividade.valorMaximo}"
+                                       minValue="0" maxValue="100" decimalPlaces="2"/>
+                    </div>
+                    <div class="col-12 field">
+                        <label for="adesc" class="font-semibold">Descrição</label>
+                        <p:inputTextarea id="adesc" value="#{atividadeBean.atividade.descricao}"
+                                         rows="3" maxlength="1000" autoResize="false"/>
+                    </div>
+                </div>
+
+                <p:messages autoUpdate="true" closable="true"/>
+
+                <div class="flex justify-content-end gap-2 mt-3">
+                    <p:commandButton value="Salvar" icon="pi pi-check"
+                                     styleClass="p-button-raised p-button-success"
+                                     action="#{atividadeBean.salvar}"
+                                     update=":formAtividades :formAtividade"
+                                     oncomplete="if(!args.validationFailed) PF('dlgAtividade').hide()"/>
+                    <p:commandButton value="Cancelar" icon="pi pi-times"
+                                     styleClass="p-button-raised p-button-secondary"
+                                     onclick="PF('dlgAtividade').hide()" type="button"/>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </ui:define>
+
+</ui:composition>
+</html>

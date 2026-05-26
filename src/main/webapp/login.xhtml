@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      lang="pt-BR">
+
+<h:head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>GestAcad - Login</title>
+    <h:outputStylesheet name="css/primeflex.min.css" library="manhattan-layout"/>
+    <h:outputStylesheet name="css/primeicons.css" library="manhattan-layout"/>
+    <h:outputStylesheet name="css/layout-cyan-deeporange.css" library="manhattan-layout"/>
+    <style>
+        body { margin: 0; background: #f4f7fb; display: flex; align-items: center; justify-content: center; height: 100vh; font-family: 'Segoe UI', sans-serif; }
+        .login-wrapper { background: #fff; border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 48px 40px; width: 360px; }
+        .login-logo { text-align: center; margin-bottom: 32px; }
+        .login-logo i { font-size: 3rem; color: #00b4d8; }
+        .login-logo h1 { font-size: 1.6rem; color: #2d3a4b; margin: 8px 0 4px; }
+        .login-logo p { color: #7a8a99; font-size: 0.85rem; margin: 0; }
+        .login-field { margin-bottom: 20px; }
+        .login-field label { display: block; font-weight: 600; color: #4a5568; margin-bottom: 6px; font-size: 0.9rem; }
+        .login-btn { width: 100%; }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="login-wrapper">
+        <div class="login-logo">
+            <i class="pi pi-graduation-cap"/>
+            <h1>GestAcad</h1>
+            <p>Gestão de Atividades Acadêmicas</p>
+        </div>
+
+        <h:form id="loginForm">
+            <div class="login-field">
+                <label for="usuario">Usuário</label>
+                <p:inputText id="usuario" value="" placeholder="Digite seu usuário" styleClass="w-full"/>
+            </div>
+            <div class="login-field">
+                <label for="senha">Senha</label>
+                <p:password id="senha" value="" placeholder="Digite sua senha" styleClass="w-full" feedback="false"/>
+            </div>
+            <p:button value="Entrar" icon="pi pi-sign-in"
+                      outcome="/pages/index"
+                      styleClass="p-button-raised login-btn"/>
+        </h:form>
+    </div>
+</h:body>
+</html>

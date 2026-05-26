@@ -1,10 +1,19 @@
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\controller\CidadeController.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\facade\PessoaFacade.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\controller\PessoaController.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\entity\CidadeEntity.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\JakartaRestConfiguration.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\controller\LoginController.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\entity\PessoaEntity.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\facade\AbstractFacade.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\facade\CidadeFacade.java
-C:\Users\gugra\Downloads\projetojfprimefaces-6\projetojfprimefaces-6\src\main\java\br\upf\projetojfprimefaces\resources\JakartaEE10Resource.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\facade\AlunoFacade.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\controller\AlunoConverter.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\entity\Atividade.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\controller\DisciplinaBean.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\entity\Nota.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\controller\DisciplinaConverter.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\facade\DisciplinaFacade.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\facade\NotaFacade.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\entity\Aluno.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\resources\JakartaEE10Resource.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\entity\Disciplina.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\controller\DashboardBean.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\controller\AtividadeBean.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\JakartaRestConfiguration.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\controller\AtividadeConverter.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\controller\AlunoBean.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\controller\NotaBean.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\facade\AtividadeFacade.java
+C:\Users\gugra\OneDrive\Área de Trabalho\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\src\main\java\ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas\facade\AbstractFacade.java

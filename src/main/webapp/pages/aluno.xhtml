@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="pt-BR">
+
+<ui:composition template="/WEB-INF/template.xhtml">
+
+    <ui:define name="title">GestAcad - Alunos</ui:define>
+
+    <ui:define name="content">
+        <div class="grid">
+            <div class="col-12">
+            <h:form id="formAlunos">
+                <div class="card">
+                    <div class="flex justify-content-between align-items-center mb-4">
+                        <h2 class="m-0" style="color:#2d3a4b;">
+                            <i class="pi pi-users mr-2"/>Gerenciar Alunos
+                        </h2>
+                        <p:commandButton value="Novo Aluno" icon="pi pi-plus"
+                                         styleClass="p-button-raised p-button-success"
+                                         action="#{alunoBean.novo}"
+                                         oncomplete="PF('dlgAluno').show()"
+                                         update=":formAluno"/>
+                    </div>
+
+                    <p:messages autoUpdate="true" closable="true"/>
+
+                    <p:dataTable value="#{alunoBean.alunos}" var="a"
+                                 paginator="true" rows="10"
+                                 paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,25"
+                                 emptyMessage="Nenhum aluno cadastrado."
+                                 styleClass="p-datatable-sm"
+                                 filterDisplay="row">
+
+                        <p:column headerText="Nome" sortBy="#{a.nome}" filterBy="#{a.nome}" filterMatchMode="contains">
+                            <h:outputText value="#{a.nome}"/>
+                        </p:column>
+
+                        <p:column headerText="Matrícula" sortBy="#{a.matricula}" filterBy="#{a.matricula}" filterMatchMode="contains">
+                            <h:outputText value="#{a.matricula}"/>
+                        </p:column>
+
+                        <p:column headerText="E-mail" sortBy="#{a.email}">
+                            <h:outputText value="#{a.email}"/>
+                        </p:column>
+
+                        <p:column headerText="Curso" sortBy="#{a.curso}" filterBy="#{a.curso}" filterMatchMode="contains">
+                            <h:outputText value="#{a.curso}"/>
+                        </p:column>
+
+                        <p:column headerText="Ações" style="width:130px;text-align:center;">
+                            <p:commandButton icon="pi pi-pencil" title="Editar"
+                                             styleClass="p-button-rounded p-button-warning mr-1"
+                                             action="#{alunoBean.preparar(a)}"
+                                             oncomplete="PF('dlgAluno').show()"
+                                             update=":formAluno"/>
+                            <p:commandButton icon="pi pi-trash" title="Excluir"
+                                             styleClass="p-button-rounded p-button-danger"
+                                             action="#{alunoBean.excluir(a)}"
+                                             update=":formAlunos"
+                                             process="@this">
+                                <p:confirm header="Confirmar exclusão"
+                                           message="Deseja realmente excluir o aluno #{a.nome}?"
+                                           icon="pi pi-exclamation-triangle"/>
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                        <p:commandButton value="Sim" type="button" styleClass="p-button-danger ui-confirmdialog-yes" icon="pi pi-check"/>
+                        <p:commandButton value="Não" type="button" styleClass="p-button-secondary ui-confirmdialog-no" icon="pi pi-times"/>
+                    </p:confirmDialog>
+                </div>
+            </h:form>
+            </div>
+        </div>
+
+        <!-- Dialog Cadastro/Edição -->
+        <p:dialog header="#{alunoBean.aluno.id == null ? 'Novo Aluno' : 'Editar Aluno'}"
+                  widgetVar="dlgAluno" modal="true" resizable="false"
+                  style="width:480px">
+            <h:form id="formAluno">
+                <div class="grid p-fluid">
+                    <div class="col-12 field">
+                        <label for="nome" class="font-semibold">Nome *</label>
+                        <p:inputText id="nome" value="#{alunoBean.aluno.nome}" required="true"
+                                     requiredMessage="Nome é obrigatório" maxlength="150"/>
+                    </div>
+                    <div class="col-12 md:col-6 field">
+                        <label for="matricula" class="font-semibold">Matrícula *</label>
+                        <p:inputText id="matricula" value="#{alunoBean.aluno.matricula}" required="true"
+                                     requiredMessage="Matrícula é obrigatória" maxlength="20"/>
+                    </div>
+                    <div class="col-12 md:col-6 field">
+                        <label for="curso" class="font-semibold">Curso</label>
+                        <p:inputText id="curso" value="#{alunoBean.aluno.curso}" maxlength="100"/>
+                    </div>
+                    <div class="col-12 field">
+                        <label for="email" class="font-semibold">E-mail</label>
+                        <p:inputText id="email" value="#{alunoBean.aluno.email}" maxlength="150"/>
+                    </div>
+                </div>
+
+                <p:messages autoUpdate="true" closable="true"/>
+
+                <div class="flex justify-content-end gap-2 mt-3">
+                    <p:commandButton value="Salvar" icon="pi pi-check"
+                                     styleClass="p-button-raised p-button-success"
+                                     action="#{alunoBean.salvar}"
+                                     update=":formAlunos :formAluno"
+                                     oncomplete="if(!args.validationFailed) PF('dlgAluno').hide()"/>
+                    <p:commandButton value="Cancelar" icon="pi pi-times"
+                                     styleClass="p-button-raised p-button-secondary"
+                                     onclick="PF('dlgAluno').hide()" type="button"/>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </ui:define>
+
+</ui:composition>
+</html>

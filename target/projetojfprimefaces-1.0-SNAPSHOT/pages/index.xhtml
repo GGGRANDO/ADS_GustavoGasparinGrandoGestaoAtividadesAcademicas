@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="pt-BR">
+
+<ui:composition template="/WEB-INF/template.xhtml">
+
+    <ui:define name="title">GestAcad - Dashboard</ui:define>
+
+    <ui:define name="content">
+        <div class="grid">
+            <div class="col-12">
+                <h2 class="mb-3" style="color:#2d3a4b;">
+                    <i class="pi pi-home mr-2"/>Dashboard
+                </h2>
+            </div>
+
+            <!-- Card Alunos -->
+            <div class="col-12 md:col-6 lg:col-3">
+                <div class="card mb-0" style="background:linear-gradient(135deg,#00b4d8,#0077b6);color:#fff;border-radius:10px;">
+                    <div class="flex justify-content-between mb-3">
+                        <div>
+                            <span class="block font-medium mb-2" style="opacity:.85">Alunos Cadastrados</span>
+                            <div style="font-size:2.2rem;font-weight:700;">#{dashboardBean.totalAlunos}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">
+                            <i class="pi pi-users" style="font-size:1.8rem;"/>
+                        </div>
+                    </div>
+                    <h:link value="Ver alunos" outcome="/pages/aluno" styleClass="text-white font-medium"/>
+                </div>
+            </div>
+
+            <!-- Card Disciplinas -->
+            <div class="col-12 md:col-6 lg:col-3">
+                <div class="card mb-0" style="background:linear-gradient(135deg,#48cae4,#023e8a);color:#fff;border-radius:10px;">
+                    <div class="flex justify-content-between mb-3">
+                        <div>
+                            <span class="block font-medium mb-2" style="opacity:.85">Disciplinas</span>
+                            <div style="font-size:2.2rem;font-weight:700;">#{dashboardBean.totalDisciplinas}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">
+                            <i class="pi pi-book" style="font-size:1.8rem;"/>
+                        </div>
+                    </div>
+                    <h:link value="Ver disciplinas" outcome="/pages/disciplina" styleClass="text-white font-medium"/>
+                </div>
+            </div>
+
+            <!-- Card Atividades -->
+            <div class="col-12 md:col-6 lg:col-3">
+                <div class="card mb-0" style="background:linear-gradient(135deg,#f77f00,#d62828);color:#fff;border-radius:10px;">
+                    <div class="flex justify-content-between mb-3">
+                        <div>
+                            <span class="block font-medium mb-2" style="opacity:.85">Atividades</span>
+                            <div style="font-size:2.2rem;font-weight:700;">#{dashboardBean.totalAtividades}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">
+                            <i class="pi pi-file-edit" style="font-size:1.8rem;"/>
+                        </div>
+                    </div>
+                    <h:link value="Ver atividades" outcome="/pages/atividade" styleClass="text-white font-medium"/>
+                </div>
+            </div>
+
+            <!-- Card Notas -->
+            <div class="col-12 md:col-6 lg:col-3">
+                <div class="card mb-0" style="background:linear-gradient(135deg,#2dc653,#0d6efd);color:#fff;border-radius:10px;">
+                    <div class="flex justify-content-between mb-3">
+                        <div>
+                            <span class="block font-medium mb-2" style="opacity:.85">Notas Lançadas</span>
+                            <div style="font-size:2.2rem;font-weight:700;">#{dashboardBean.totalNotas}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">
+                            <i class="pi pi-star" style="font-size:1.8rem;"/>
+                        </div>
+                    </div>
+                    <h:link value="Ver notas" outcome="/pages/nota" styleClass="text-white font-medium"/>
+                </div>
+            </div>
+
+            <!-- Instruções -->
+            <div class="col-12 mt-3">
+                <div class="card">
+                    <h3 class="mt-0">Bem-vindo ao GestAcad</h3>
+                    <p>Sistema de Gestão de Atividades Acadêmicas. Use o menu lateral para navegar entre os módulos:</p>
+                    <ul>
+                        <li><strong>Alunos</strong> — Cadastre e gerencie os estudantes matriculados.</li>
+                        <li><strong>Disciplinas</strong> — Organize as disciplinas e seus professores responsáveis.</li>
+                        <li><strong>Atividades</strong> — Crie trabalhos, provas, seminários e projetos vinculados às disciplinas.</li>
+                        <li><strong>Notas</strong> — Lance e acompanhe as notas dos alunos nas atividades.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+
+</ui:composition>
+</html>

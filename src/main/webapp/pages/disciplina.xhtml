@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="pt-BR">
+
+<ui:composition template="/WEB-INF/template.xhtml">
+
+    <ui:define name="title">GestAcad - Disciplinas</ui:define>
+
+    <ui:define name="content">
+        <div class="grid">
+            <div class="col-12">
+            <h:form id="formDisciplinas">
+                <div class="card">
+                    <div class="flex justify-content-between align-items-center mb-4">
+                        <h2 class="m-0" style="color:#2d3a4b;">
+                            <i class="pi pi-book mr-2"/>Gerenciar Disciplinas
+                        </h2>
+                        <p:commandButton value="Nova Disciplina" icon="pi pi-plus"
+                                         styleClass="p-button-raised p-button-success"
+                                         action="#{disciplinaBean.novo}"
+                                         oncomplete="PF('dlgDisciplina').show()"
+                                         update=":formDisciplina"/>
+                    </div>
+
+                    <p:messages autoUpdate="true" closable="true"/>
+
+                    <p:dataTable value="#{disciplinaBean.disciplinas}" var="d"
+                                 paginator="true" rows="10"
+                                 paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,25"
+                                 emptyMessage="Nenhuma disciplina cadastrada."
+                                 styleClass="p-datatable-sm"
+                                 filterDisplay="row">
+
+                        <p:column headerText="Código" sortBy="#{d.codigo}" filterBy="#{d.codigo}" filterMatchMode="contains" style="width:120px;">
+                            <h:outputText value="#{d.codigo}"/>
+                        </p:column>
+
+                        <p:column headerText="Nome" sortBy="#{d.nome}" filterBy="#{d.nome}" filterMatchMode="contains">
+                            <h:outputText value="#{d.nome}"/>
+                        </p:column>
+
+                        <p:column headerText="Professor" sortBy="#{d.professor}" filterBy="#{d.professor}" filterMatchMode="contains">
+                            <h:outputText value="#{d.professor}"/>
+                        </p:column>
+
+                        <p:column headerText="Carga Horária" sortBy="#{d.cargaHoraria}" style="width:130px;text-align:center;">
+                            <h:outputText value="#{d.cargaHoraria}h"/>
+                        </p:column>
+
+                        <p:column headerText="Ações" style="width:130px;text-align:center;">
+                            <p:commandButton icon="pi pi-pencil" title="Editar"
+                                             styleClass="p-button-rounded p-button-warning mr-1"
+                                             action="#{disciplinaBean.preparar(d)}"
+                                             oncomplete="PF('dlgDisciplina').show()"
+                                             update=":formDisciplina"/>
+                            <p:commandButton icon="pi pi-trash" title="Excluir"
+                                             styleClass="p-button-rounded p-button-danger"
+                                             action="#{disciplinaBean.excluir(d)}"
+                                             update=":formDisciplinas"
+                                             process="@this">
+                                <p:confirm header="Confirmar exclusão"
+                                           message="Deseja realmente excluir a disciplina #{d.nome}?"
+                                           icon="pi pi-exclamation-triangle"/>
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+
+                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                        <p:commandButton value="Sim" type="button" styleClass="p-button-danger ui-confirmdialog-yes" icon="pi pi-check"/>
+                        <p:commandButton value="Não" type="button" styleClass="p-button-secondary ui-confirmdialog-no" icon="pi pi-times"/>
+                    </p:confirmDialog>
+                </div>
+            </h:form>
+            </div>
+        </div>
+
+        <!-- Dialog Cadastro/Edição -->
+        <p:dialog header="#{disciplinaBean.disciplina.id == null ? 'Nova Disciplina' : 'Editar Disciplina'}"
+                  widgetVar="dlgDisciplina" modal="true" resizable="false"
+                  style="width:480px">
+            <h:form id="formDisciplina">
+                <div class="grid p-fluid">
+                    <div class="col-12 field">
+                        <label for="dnome" class="font-semibold">Nome *</label>
+                        <p:inputText id="dnome" value="#{disciplinaBean.disciplina.nome}" required="true"
+                                     requiredMessage="Nome é obrigatório" maxlength="150"/>
+                    </div>
+                    <div class="col-12 md:col-6 field">
+                        <label for="dcodigo" class="font-semibold">Código</label>
+                        <p:inputText id="dcodigo" value="#{disciplinaBean.disciplina.codigo}" maxlength="20"/>
+                    </div>
+                    <div class="col-12 md:col-6 field">
+                        <label for="dch" class="font-semibold">Carga Horária (h)</label>
+                        <p:inputNumber id="dch" value="#{disciplinaBean.disciplina.cargaHoraria}"
+                                       minValue="0" maxValue="9999" decimalPlaces="0"/>
+                    </div>
+                    <div class="col-12 field">
+                        <label for="dprofessor" class="font-semibold">Professor</label>
+                        <p:inputText id="dprofessor" value="#{disciplinaBean.disciplina.professor}" maxlength="150"/>
+                    </div>
+                </div>
+
+                <p:messages autoUpdate="true" closable="true"/>
+
+                <div class="flex justify-content-end gap-2 mt-3">
+                    <p:commandButton value="Salvar" icon="pi pi-check"
+                                     styleClass="p-button-raised p-button-success"
+                                     action="#{disciplinaBean.salvar}"
+                                     update=":formDisciplinas :formDisciplina"
+                                     oncomplete="if(!args.validationFailed) PF('dlgDisciplina').hide()"/>
+                    <p:commandButton value="Cancelar" icon="pi pi-times"
+                                     styleClass="p-button-raised p-button-secondary"
+                                     onclick="PF('dlgDisciplina').hide()" type="button"/>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </ui:define>
+
+</ui:composition>
+</html>
