@@ -1,30 +1,26 @@
 package ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.facade;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 import java.util.List;
 
 public abstract class AbstractFacade<T> {
 
-    private Class<T> entityClass;
+    private final Class<T> entityClass;
 
     public AbstractFacade(Class<T> entityClass) {
         this.entityClass = entityClass;
     }
-    
+
     protected abstract EntityManager getEntityManager();
 
-    /**
-     * Método responsável por salvar a entidade imediatamente no banco de dados
-     * em uma transação para ser usada posteriormente e pode ser revertida.
-     */
     public void flush() {
         getEntityManager().flush();
     }
 
-    /**
-     * Marca o final da transação e salva todas as alterações na transação no
-     * banco de dados e não pode ser revertido.
-     */
     public void commit() {
         getEntityManager().getTransaction().commit();
     }
@@ -33,7 +29,7 @@ public abstract class AbstractFacade<T> {
         getEntityManager().persist(entity);
         return getEntityManager().merge(entity);
     }
-    
+
     public void create(T entity) {
         getEntityManager().persist(entity);
     }
@@ -55,26 +51,28 @@ public abstract class AbstractFacade<T> {
     }
 
     public List<T> findAll() {
-        jakarta.persistence.criteria.CriteriaQuery cq = getEntityManager().getCriteriaBuilder().createQuery();
+        CriteriaBuilder cb = getEntityManager().getCriteriaBuilder();
+        CriteriaQuery<T> cq = cb.createQuery(entityClass);
         cq.select(cq.from(entityClass));
         return getEntityManager().createQuery(cq).getResultList();
     }
 
     public List<T> findRange(int[] range) {
-        jakarta.persistence.criteria.CriteriaQuery cq = getEntityManager().getCriteriaBuilder().createQuery();
+        CriteriaBuilder cb = getEntityManager().getCriteriaBuilder();
+        CriteriaQuery<T> cq = cb.createQuery(entityClass);
         cq.select(cq.from(entityClass));
-        jakarta.persistence.Query q = getEntityManager().createQuery(cq);
+        TypedQuery<T> q = getEntityManager().createQuery(cq);
         q.setMaxResults(range[1] - range[0] + 1);
         q.setFirstResult(range[0]);
         return q.getResultList();
     }
 
     public int count() {
-        jakarta.persistence.criteria.CriteriaQuery cq = getEntityManager().getCriteriaBuilder().createQuery();
-        jakarta.persistence.criteria.Root<T> rt = cq.from(entityClass);
-        cq.select(getEntityManager().getCriteriaBuilder().count(rt));
-        jakarta.persistence.Query q = getEntityManager().createQuery(cq);
-        return ((Long) q.getSingleResult()).intValue();
+        CriteriaBuilder cb = getEntityManager().getCriteriaBuilder();
+        CriteriaQuery<Long> cq = cb.createQuery(Long.class);
+        Root<T> rt = cq.from(entityClass);
+        cq.select(cb.count(rt));
+        return getEntityManager().createQuery(cq).getSingleResult().intValue();
     }
-
 }
+

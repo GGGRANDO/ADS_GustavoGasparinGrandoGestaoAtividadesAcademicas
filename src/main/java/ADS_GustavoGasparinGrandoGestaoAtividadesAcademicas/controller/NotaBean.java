@@ -37,6 +37,12 @@ public class NotaBean implements Serializable {
     public void salvar() {
         try {
             if (nota.getId() == null) {
+                if (nota.getAluno() != null && nota.getAtividade() != null
+                        && facade.existsByAlunoAndAtividade(
+                                nota.getAluno().getId(), nota.getAtividade().getId())) {
+                    addErro("Já existe uma nota para este aluno nesta atividade.");
+                    return;
+                }
                 facade.create(nota);
                 addMensagem("Nota lançada com sucesso!");
             } else {

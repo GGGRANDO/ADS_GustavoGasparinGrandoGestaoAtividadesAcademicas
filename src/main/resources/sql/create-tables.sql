@@ -46,7 +46,7 @@ CREATE TABLE atividade (
     id             BIGSERIAL      PRIMARY KEY,
     titulo         VARCHAR(200)   NOT NULL,
     descricao      VARCHAR(1000),
-    tipo           VARCHAR(20),
+    tipo           VARCHAR(20)    CHECK (tipo IN ('TRABALHO','PROVA','SEMINARIO','PROJETO')),
     data_entrega   DATE,
     valor_maximo   NUMERIC(5, 2),
     disciplina_id  BIGINT         REFERENCES disciplina(id) ON DELETE SET NULL
@@ -55,18 +55,24 @@ CREATE TABLE atividade (
 COMMENT ON TABLE  atividade       IS 'Atividades avaliativas (provas, trabalhos, seminários, projetos)';
 COMMENT ON COLUMN atividade.tipo  IS 'TRABALHO | PROVA | SEMINARIO | PROJETO';
 
+CREATE INDEX idx_atividade_disciplina ON atividade(disciplina_id);
+
 -- =============================================================
 -- 4. NOTA
 -- =============================================================
 CREATE TABLE nota (
     id           BIGSERIAL     PRIMARY KEY,
-    valor        NUMERIC(5, 2) NOT NULL,
+    valor        NUMERIC(5, 2) NOT NULL CHECK (valor >= 0 AND valor <= 10),
     observacao   VARCHAR(500),
     aluno_id     BIGINT        NOT NULL REFERENCES aluno(id)     ON DELETE CASCADE,
-    atividade_id BIGINT        NOT NULL REFERENCES atividade(id) ON DELETE CASCADE
+    atividade_id BIGINT        NOT NULL REFERENCES atividade(id) ON DELETE CASCADE,
+    CONSTRAINT uq_nota_aluno_atividade UNIQUE (aluno_id, atividade_id)
 );
 
 COMMENT ON TABLE nota IS 'Notas lançadas por aluno/atividade';
+
+CREATE INDEX idx_nota_aluno     ON nota(aluno_id);
+CREATE INDEX idx_nota_atividade ON nota(atividade_id);
 
 -- =============================================================
 -- DADOS DE EXEMPLO (opcional — remova se não precisar)

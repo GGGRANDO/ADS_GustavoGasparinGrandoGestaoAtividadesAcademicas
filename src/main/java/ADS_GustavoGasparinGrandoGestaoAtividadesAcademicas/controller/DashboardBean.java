@@ -42,4 +42,17 @@ public class DashboardBean implements Serializable {
     public int getTotalNotas() {
         return notaFacade.count();
     }
+
+    public double getMediaGeral() {
+        return notaFacade.getMediaGeral();
+    }
+
+    public long getTotalAprovados() {
+        return notaFacade.countAprovados();
+    }
+
+    public long getTotalReprovados() {
+        return notaFacade.countReprovados();
+    }
 }
+

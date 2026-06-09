@@ -2,6 +2,7 @@ package ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.controller;
 
 import ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.entity.Atividade;
 import ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.entity.Disciplina;
+import ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.entity.TipoAtividade;
 import ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.facade.AtividadeFacade;
 import ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.facade.DisciplinaFacade;
 import jakarta.ejb.EJB;
@@ -77,8 +78,8 @@ public class AtividadeBean implements Serializable {
         return disciplinas;
     }
 
-    public List<String> getTipos() {
-        return Arrays.asList("TRABALHO", "PROVA", "SEMINARIO", "PROJETO");
+    public List<TipoAtividade> getTipos() {
+        return Arrays.asList(TipoAtividade.values());
     }
 
     public Atividade getAtividade() { return atividade; }

@@ -2,9 +2,12 @@ package ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.entity;
 
 import jakarta.persistence.*;
 import java.io.Serializable;
+import java.util.Objects;
 
 @Entity
-@Table(name = "nota")
+@Table(name = "nota", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"aluno_id", "atividade_id"})
+})
 public class Nota implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -43,4 +46,17 @@ public class Nota implements Serializable {
 
     public String getObservacao() { return observacao; }
     public void setObservacao(String observacao) { this.observacao = observacao; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Nota)) return false;
+        Nota that = (Nota) o;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
 }

@@ -2,6 +2,7 @@ package ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.entity;
 
 import jakarta.persistence.*;
 import java.io.Serializable;
+import java.util.Objects;
 
 @Entity
 @Table(name = "aluno")
@@ -41,4 +42,22 @@ public class Aluno implements Serializable {
 
     public String getCurso() { return curso; }
     public void setCurso(String curso) { this.curso = curso; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Aluno)) return false;
+        Aluno that = (Aluno) o;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public String toString() {
+        return nome + " (" + matricula + ")";
+    }
 }

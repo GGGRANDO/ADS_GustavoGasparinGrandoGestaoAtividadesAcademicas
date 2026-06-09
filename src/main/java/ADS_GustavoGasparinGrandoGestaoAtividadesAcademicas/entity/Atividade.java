@@ -3,6 +3,7 @@ package ADS_GustavoGasparinGrandoGestaoAtividadesAcademicas.entity;
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 @Entity
 @Table(name = "atividade")
@@ -20,11 +21,9 @@ public class Atividade implements Serializable {
     @Column(length = 1000)
     private String descricao;
 
-    /**
-     * Tipos: TRABALHO, PROVA, SEMINARIO, PROJETO
-     */
+    @Enumerated(EnumType.STRING)
     @Column(length = 20)
-    private String tipo;
+    private TipoAtividade tipo;
 
     @Column
     @Temporal(TemporalType.DATE)
@@ -48,8 +47,8 @@ public class Atividade implements Serializable {
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
 
-    public String getTipo() { return tipo; }
-    public void setTipo(String tipo) { this.tipo = tipo; }
+    public TipoAtividade getTipo() { return tipo; }
+    public void setTipo(TipoAtividade tipo) { this.tipo = tipo; }
 
     public Date getDataEntrega() { return dataEntrega; }
     public void setDataEntrega(Date dataEntrega) { this.dataEntrega = dataEntrega; }
@@ -62,6 +61,19 @@ public class Atividade implements Serializable {
 
     public String getDisciplinaNome() {
         return disciplina != null ? disciplina.getNome() : "-";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Atividade)) return false;
+        Atividade that = (Atividade) o;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
     @Override
