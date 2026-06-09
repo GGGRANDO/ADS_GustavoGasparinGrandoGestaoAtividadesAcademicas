@@ -23,7 +23,9 @@
     
     <div class="layout-wrapper layout-slim layout-light">
         <div class="layout-main">
-            <ui:include src="./topbar.xhtml"/>
+            <h:form id="topbarForm" prependId="false">
+                <ui:include src="./topbar.xhtml"/>
+            </h:form>
 
             <div class="layout-content">
                 <ui:insert name="content"/>

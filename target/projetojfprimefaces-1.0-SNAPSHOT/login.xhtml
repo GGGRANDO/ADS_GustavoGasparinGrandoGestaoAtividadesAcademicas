@@ -14,15 +14,31 @@
     <h:outputStylesheet name="css/primeicons.css" library="manhattan-layout"/>
     <h:outputStylesheet name="css/layout-cyan-deeporange.css" library="manhattan-layout"/>
     <style>
-        body { margin: 0; background: #f4f7fb; display: flex; align-items: center; justify-content: center; height: 100vh; font-family: 'Segoe UI', sans-serif; }
-        .login-wrapper { background: #fff; border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); padding: 48px 40px; width: 360px; }
-        .login-logo { text-align: center; margin-bottom: 32px; }
-        .login-logo i { font-size: 3rem; color: #00b4d8; }
-        .login-logo h1 { font-size: 1.6rem; color: #2d3a4b; margin: 8px 0 4px; }
-        .login-logo p { color: #7a8a99; font-size: 0.85rem; margin: 0; }
-        .login-field { margin-bottom: 20px; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #caf0f8 0%, #90e0ef 35%, #00b4d8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .login-wrapper {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 45px rgba(2, 62, 138, .20);
+            padding: 40px 34px;
+            width: 390px;
+            border: 1px solid rgba(255,255,255,.7);
+        }
+        .login-logo { text-align: center; margin-bottom: 24px; }
+        .login-logo i { font-size: 3rem; color: #0096c7; }
+        .login-logo h1 { font-size: 1.7rem; color: #1f2937; margin: 8px 0 4px; }
+        .login-logo p { color: #6b7280; font-size: 0.9rem; margin: 0; }
+        .login-field { margin-bottom: 16px; }
         .login-field label { display: block; font-weight: 600; color: #4a5568; margin-bottom: 6px; font-size: 0.9rem; }
-        .login-btn { width: 100%; }
+        .login-btn { width: 100%; margin-top: 6px; }
+        .hint { margin: 12px 0 0; font-size: .82rem; color: #6b7280; line-height: 1.4; }
     </style>
 </h:head>
 
@@ -35,17 +51,23 @@
         </div>
 
         <h:form id="loginForm">
+            <p:messages id="msgs" showDetail="true" closable="true"/>
             <div class="login-field">
                 <label for="usuario">Usuário</label>
-                <p:inputText id="usuario" value="" placeholder="Digite seu usuário" styleClass="w-full"/>
+                <p:inputText id="usuario" value="#{loginBean.username}" placeholder="Digite seu usuário" styleClass="w-full" required="true" requiredMessage="Informe o usuário."/>
             </div>
             <div class="login-field">
                 <label for="senha">Senha</label>
-                <p:password id="senha" value="" placeholder="Digite sua senha" styleClass="w-full" feedback="false"/>
+                <p:password id="senha" value="#{loginBean.password}" placeholder="Digite sua senha" styleClass="w-full" feedback="false" required="true" requiredMessage="Informe a senha."/>
             </div>
-            <p:button value="Entrar" icon="pi pi-sign-in"
-                      outcome="/pages/index"
-                      styleClass="p-button-raised login-btn"/>
+            <p:commandButton value="Entrar" icon="pi pi-sign-in"
+                             action="#{loginBean.login}"
+                             process="@form"
+                             ajax="false"
+                             styleClass="p-button-raised login-btn"/>
+            <p class="hint">
+                Usuários: admin/admin123, professor/prof123, aluno/aluno123
+            </p>
         </h:form>
     </div>
 </h:body>

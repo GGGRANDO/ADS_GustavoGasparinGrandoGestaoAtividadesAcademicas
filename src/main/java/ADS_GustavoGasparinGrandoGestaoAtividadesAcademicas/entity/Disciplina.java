@@ -23,7 +23,7 @@ public class Disciplina implements Serializable {
     @Column(length = 150)
     private String professor;
 
-    @Column
+    @Column(name = "carga_horaria")
     private Integer cargaHoraria;
 
     public Disciplina() {}

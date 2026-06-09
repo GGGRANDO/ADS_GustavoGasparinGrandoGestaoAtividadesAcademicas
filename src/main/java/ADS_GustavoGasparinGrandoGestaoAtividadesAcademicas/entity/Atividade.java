@@ -25,11 +25,11 @@ public class Atividade implements Serializable {
     @Column(length = 20)
     private TipoAtividade tipo;
 
-    @Column
+    @Column(name = "data_entrega")
     @Temporal(TemporalType.DATE)
     private Date dataEntrega;
 
-    @Column
+    @Column(name = "valor_maximo")
     private Double valorMaximo;
 
     @ManyToOne
