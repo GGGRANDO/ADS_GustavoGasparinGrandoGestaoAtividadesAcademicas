@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      lang="pt-BR">
+
+<ui:composition template="/WEB-INF/template.xhtml">
+
+    <ui:define name="title">GestAcad - Meu Painel</ui:define>
+
+    <ui:define name="content">
+        <div class="grid">
+
+            <!-- Cabeçalho -->
+            <div class="col-12">
+                <div class="flex justify-content-between align-items-center mb-3">
+                    <h2 class="m-0" style="color:#2d3a4b;">
+                        <i class="pi pi-user mr-2"/>Meu Painel
+                    </h2>
+                    <h:form>
+                        <p:commandButton value="Sair" icon="pi pi-sign-out"
+                                         action="#{loginBean.logout}"
+                                         styleClass="p-button-raised p-button-danger"
+                                         ajax="false"/>
+                    </h:form>
+                </div>
+            </div>
+
+            <!-- Informações do aluno -->
+            <div class="col-12" rendered="#{meuPainelBean.aluno != null}">
+                <div class="card mb-3" style="background:linear-gradient(135deg,#00b4d8,#0077b6);color:#fff;border-radius:10px;">
+                    <div class="flex align-items-center gap-4">
+                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                            <i class="pi pi-user" style="font-size:2rem;"/>
+                        </div>
+                        <div>
+                            <div style="font-size:1.5rem;font-weight:700;">#{meuPainelBean.aluno.nome}</div>
+                            <div style="opacity:.9;margin-top:4px;">
+                                <i class="pi pi-id-card mr-1"/>Matrícula: <strong>#{meuPainelBean.aluno.matricula}</strong>
+                                <span class="mx-3">|</span>
+                                <i class="pi pi-graduation-cap mr-1"/>Curso: <strong>#{meuPainelBean.aluno.curso}</strong>
+                            </div>
+                            <div style="opacity:.9;margin-top:2px;">
+                                <i class="pi pi-envelope mr-1"/>#{meuPainelBean.aluno.email}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards de resumo -->
+            <div class="col-12 md:col-4" rendered="#{meuPainelBean.aluno != null}">
+                <div class="card mb-0" style="background:linear-gradient(135deg,#7b2ff7,#f107a3);color:#fff;border-radius:10px;">
+                    <div class="flex justify-content-between mb-2">
+                        <div>
+                            <span class="block font-medium mb-1" style="opacity:.85">Média Geral</span>
+                            <div style="font-size:2rem;font-weight:700;">
+                                <h:outputText value="#{meuPainelBean.media}">
+                                    <f:convertNumber maxFractionDigits="2" minFractionDigits="2"/>
+                                </h:outputText>
+                            </div>
+                        </div>
+                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;">
+                            <i class="pi pi-chart-line" style="font-size:1.6rem;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-4" rendered="#{meuPainelBean.aluno != null}">
+                <div class="card mb-0" style="background:linear-gradient(135deg,#06d6a0,#118ab2);color:#fff;border-radius:10px;">
+                    <div class="flex justify-content-between mb-2">
+                        <div>
+                            <span class="block font-medium mb-1" style="opacity:.85">Aprovadas (≥ 6)</span>
+                            <div style="font-size:2rem;font-weight:700;">#{meuPainelBean.aprovadas}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;">
+                            <i class="pi pi-check-circle" style="font-size:1.6rem;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-4" rendered="#{meuPainelBean.aluno != null}">
+                <div class="card mb-0" style="background:linear-gradient(135deg,#ef233c,#b5179e);color:#fff;border-radius:10px;">
+                    <div class="flex justify-content-between mb-2">
+                        <div>
+                            <span class="block font-medium mb-1" style="opacity:.85">Reprovadas (&lt; 6)</span>
+                            <div style="font-size:2rem;font-weight:700;">#{meuPainelBean.reprovadas}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;">
+                            <i class="pi pi-times-circle" style="font-size:1.6rem;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela de notas -->
+            <div class="col-12 mt-3" rendered="#{meuPainelBean.aluno != null}">
+                <div class="card">
+                    <h3 class="mt-0" style="color:#2d3a4b;">
+                        <i class="pi pi-star mr-2"/>Minhas Notas
+                    </h3>
+
+                    <p:dataTable value="#{meuPainelBean.notas}" var="n"
+                                 paginator="true" rows="10"
+                                 paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,25"
+                                 emptyMessage="Nenhuma nota lançada ainda."
+                                 styleClass="p-datatable-sm">
+
+                        <p:column headerText="Atividade" sortBy="#{n.atividade.titulo}">
+                            <h:outputText value="#{n.atividade.titulo}"/>
+                        </p:column>
+
+                        <p:column headerText="Disciplina" sortBy="#{n.atividade.disciplinaNome}">
+                            <h:outputText value="#{n.atividade.disciplinaNome}"/>
+                        </p:column>
+
+                        <p:column headerText="Tipo" style="width:110px;text-align:center;">
+                            <p:tag value="#{n.atividade.tipo}"
+                                   severity="#{n.atividade.tipo == 'PROVA' ? 'danger' : n.atividade.tipo == 'TRABALHO' ? 'warning' : n.atividade.tipo == 'PROJETO' ? 'info' : 'success'}"/>
+                        </p:column>
+
+                        <p:column headerText="Entrega" sortBy="#{n.atividade.dataEntrega}" style="width:110px;text-align:center;">
+                            <h:outputText value="#{n.atividade.dataEntrega}">
+                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Valor Máx." style="width:100px;text-align:center;">
+                            <h:outputText value="#{n.atividade.valorMaximo}">
+                                <f:convertNumber maxFractionDigits="2" minFractionDigits="2"/>
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Minha Nota" sortBy="#{n.valor}" style="width:110px;text-align:center;">
+                            <strong>
+                                <h:outputText value="#{n.valor}">
+                                    <f:convertNumber maxFractionDigits="2" minFractionDigits="2"/>
+                                </h:outputText>
+                            </strong>
+                        </p:column>
+
+                        <p:column headerText="Situação" style="width:110px;text-align:center;">
+                            <p:tag value="#{n.valor >= 6 ? 'Aprovado' : 'Reprovado'}"
+                                   severity="#{n.valor >= 6 ? 'success' : 'danger'}"/>
+                        </p:column>
+
+                        <p:column headerText="Observação">
+                            <h:outputText value="#{n.observacao}"/>
+                        </p:column>
+
+                    </p:dataTable>
+                </div>
+            </div>
+
+            <!-- Mensagem se não for aluno -->
+            <div class="col-12" rendered="#{meuPainelBean.aluno == null}">
+                <div class="card">
+                    <p:messages showDetail="true"/>
+                    <p style="color:#6b7280;">Painel disponível apenas para alunos.</p>
+                </div>
+            </div>
+
+        </div>
+    </ui:define>
+
+</ui:composition>
+</html>

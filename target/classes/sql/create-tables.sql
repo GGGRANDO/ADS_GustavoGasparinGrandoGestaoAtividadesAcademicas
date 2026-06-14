@@ -92,11 +92,11 @@ INSERT INTO disciplina (nome, codigo, professor, carga_horaria) VALUES
     ('Estruturas de Dados',             'ED004',  'Prof. Fernanda Costa',  60);
 
 INSERT INTO atividade (titulo, descricao, tipo, data_entrega, valor_maximo, disciplina_id) VALUES
-    ('Prova 1 - POO',             'Avaliação sobre conceitos de POO',         'PROVA',    '2026-04-15', 10.00, 1),
-    ('Trabalho Final - BD',       'Modelagem e implementação de BD relacional','TRABALHO', '2026-06-20', 10.00, 2),
-    ('Seminário - ES',            'Apresentação sobre metodologias ágeis',     'SEMINARIO','2026-05-10', 10.00, 3),
-    ('Projeto de Estruturas',     'Implementação de árvore binária em Java',   'PROJETO',  '2026-07-01', 10.00, 4),
-    ('Prova 1 - Banco de Dados',  'Avaliação sobre SQL e modelagem ER',        'PROVA',    '2026-04-22', 10.00, 2);
+    ('Prova 1 - POO',             'Avaliação sobre conceitos de POO',          'PROVA',    '2026-07-15', 10.00, 1),
+    ('Trabalho Final - BD',       'Modelagem e implementação de BD relacional','TRABALHO', '2026-08-20', 10.00, 2),
+    ('Seminário - ES',            'Apresentação sobre metodologias ágeis',     'SEMINARIO','2026-07-10', 10.00, 3),
+    ('Projeto de Estruturas',     'Implementação de árvore binária em Java',   'PROJETO',  '2026-08-01', 10.00, 4),
+    ('Prova 1 - Banco de Dados',  'Avaliação sobre SQL e modelagem ER',        'PROVA',    '2026-07-22', 10.00, 2);
 
 INSERT INTO nota (valor, observacao, aluno_id, atividade_id) VALUES
     (8.50,  NULL,                    1, 1),

@@ -13,9 +13,17 @@
     <ui:define name="content">
         <div class="grid">
             <div class="col-12">
-                <h2 class="mb-3" style="color:#2d3a4b;">
-                    <i class="pi pi-home mr-2"/>Dashboard
-                </h2>
+                <div class="flex justify-content-between align-items-center mb-3">
+                    <h2 class="m-0" style="color:#2d3a4b;">
+                        <i class="pi pi-home mr-2"/>Dashboard
+                    </h2>
+                    <h:form>
+                        <p:commandButton value="Sair" icon="pi pi-sign-out"
+                                         action="#{loginBean.logout}"
+                                         styleClass="p-button-raised p-button-danger"
+                                         ajax="false"/>
+                    </h:form>
+                </div>
             </div>
 
             <!-- Card Alunos -->
@@ -79,58 +87,6 @@
                         </div>
                     </div>
                     <h:link value="Ver notas" outcome="/pages/nota.xhtml?faces-redirect=true" styleClass="text-white font-medium"/>
-                </div>
-            </div>
-
-            <!-- Card Média Geral -->
-            <div class="col-12 md:col-6 lg:col-4">
-                <div class="card mb-0" style="background:linear-gradient(135deg,#7b2ff7,#f107a3);color:#fff;border-radius:10px;">
-                    <div class="flex justify-content-between mb-3">
-                        <div>
-                            <span class="block font-medium mb-2" style="opacity:.85">Média Geral</span>
-                            <div style="font-size:2.2rem;font-weight:700;">
-                                <h:outputText value="#{dashboardBean.mediaGeral}">
-                                    <f:convertNumber maxFractionDigits="2" minFractionDigits="2"/>
-                                </h:outputText>
-                            </div>
-                        </div>
-                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">
-                            <i class="pi pi-chart-line" style="font-size:1.8rem;"/>
-                        </div>
-                    </div>
-                    <span class="text-white font-medium" style="opacity:.85">Média de todas as notas</span>
-                </div>
-            </div>
-
-            <!-- Card Aprovados -->
-            <div class="col-12 md:col-6 lg:col-4">
-                <div class="card mb-0" style="background:linear-gradient(135deg,#06d6a0,#118ab2);color:#fff;border-radius:10px;">
-                    <div class="flex justify-content-between mb-3">
-                        <div>
-                            <span class="block font-medium mb-2" style="opacity:.85">Aprovados (≥ 6)</span>
-                            <div style="font-size:2.2rem;font-weight:700;">#{dashboardBean.totalAprovados}</div>
-                        </div>
-                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">
-                            <i class="pi pi-check-circle" style="font-size:1.8rem;"/>
-                        </div>
-                    </div>
-                    <span class="text-white font-medium" style="opacity:.85">Situações de aprovação</span>
-                </div>
-            </div>
-
-            <!-- Card Reprovados -->
-            <div class="col-12 md:col-6 lg:col-4">
-                <div class="card mb-0" style="background:linear-gradient(135deg,#ef233c,#b5179e);color:#fff;border-radius:10px;">
-                    <div class="flex justify-content-between mb-3">
-                        <div>
-                            <span class="block font-medium mb-2" style="opacity:.85">Reprovados (&lt; 6)</span>
-                            <div style="font-size:2.2rem;font-weight:700;">#{dashboardBean.totalReprovados}</div>
-                        </div>
-                        <div style="background:rgba(255,255,255,.2);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">
-                            <i class="pi pi-times-circle" style="font-size:1.8rem;"/>
-                        </div>
-                    </div>
-                    <span class="text-white font-medium" style="opacity:.85">Situações de reprovação</span>
                 </div>
             </div>
 
