@@ -16,12 +16,20 @@
             <h:form id="formAlunos">
                 <div class="card">
                     <div class="flex justify-content-between align-items-center mb-4">
-                        <h2 class="m-0" style="color:#2d3a4b;">
-                            <i class="pi pi-users mr-2"/>Gerenciar Alunos
-                        </h2>
+                        <div class="flex align-items-center gap-3">
+                            <h:link outcome="/pages/index.xhtml" title="Voltar ao início"
+                                    styleClass="p-button p-button-rounded p-button-text p-button-secondary"
+                                    style="text-decoration:none;">
+                                <i class="pi pi-arrow-left" style="font-size:1.2rem;"/>
+                            </h:link>
+                            <h2 class="m-0" style="color:#2d3a4b;">
+                                <i class="pi pi-users mr-2"/>Gerenciar Alunos
+                            </h2>
+                        </div>
                         <p:commandButton value="Novo Aluno" icon="pi pi-plus"
                                          styleClass="p-button-raised p-button-success"
                                          action="#{alunoBean.novo}"
+                                         process="@this"
                                          oncomplete="PF('dlgAluno').show()"
                                          update=":formAluno"/>
                     </div>
@@ -56,6 +64,7 @@
                             <p:commandButton icon="pi pi-pencil" title="Editar"
                                              styleClass="p-button-rounded p-button-warning mr-1"
                                              action="#{alunoBean.preparar(a)}"
+                                             process="@this"
                                              oncomplete="PF('dlgAluno').show()"
                                              update=":formAluno"/>
                             <p:commandButton icon="pi pi-trash" title="Excluir"
